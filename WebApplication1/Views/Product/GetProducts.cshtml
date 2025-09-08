@@ -1,0 +1,42 @@
+﻿@*1.ViewModel model bazlı veri taşıma*@
+
+@*@model WebApplication1.Models.ViewModels.UserProduct
+
+<h3>@Model.Product.ProductName</h3>
+<h3>@Model.User.Name</h3>*@  
+
+
+
+
+@*2.Tuple ile veri taşıma*@
+
+@*@model (WebApplication1.Models.Product p, WebApplication1.Models.User u)
+
+<h3>@Model.p.ProductName</h3>
+<h3>@Model.u.Name</h3>*@
+
+
+
+
+@*HtmlHelper*@
+
+@*@using WebApplication1.Extensions;
+
+@Html.TextBox("txtAdi", null, new{ style="background-color: pink; color: white" })
+
+@Html.CustomTextBox("txtCustomAdi", null, "Adınız")*@
+
+
+@*TagHelper*@
+
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@*@Html.BeginForm("Index", "Product", FormMethod.Post);
+
+<form asp-action="Index" asp-controller="Product" method="post"> </form> *@
+
+<cache> 
+    Cache : @DateTime.Now
+</cache>
+<br />
+@DateTime.Now

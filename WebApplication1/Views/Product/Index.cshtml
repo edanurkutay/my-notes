@@ -1,0 +1,41 @@
+﻿@* @* 1. Model Bazlı veri taşıma : eğer model bazlı veri taşıma yapıyorsak bunu model keywordu ile sağlarız  
+@model List<WebApplication1.Models.Product>
+@Model @* küçük harfle başlayan model dan türünü alır. karşılar ve alınan datayı ilgili referans türünde getirir
+<ul>
+    @foreach (var product in Model)
+    {
+        <li>@product.ProductName</li>
+    }
+</ul>*@
+
+
+
+
+@*ViewBag kullanırsak *@
+<h3>ViewBag</h3>
+<ul>
+    @foreach (var product in (ViewBag.products as List<WebApplication1.Models.Product>) ?? new List<WebApplication1.Models.Product>())
+    {
+        <li>@product.ProductName</li>
+    }
+</ul>
+
+
+
+@*ViewData kullanırsak *@
+<h3>ViewData</h3>
+<ul>
+    @foreach (var product in (ViewData["products"] as List<WebApplication1.Models.Product>) ?? new List<WebApplication1.Models.Product>())
+    {
+        <li>@product.ProductName</li>
+    }
+</ul>
+
+@*TempData kullanırsak *@
+<h3>TempData</h3>
+<ul>
+    @foreach (var product in (TempData["products"] as List<WebApplication1.Models.Product>) ?? new List<WebApplication1.Models.Product>())
+    {
+        <li>@product.ProductName</li>
+    }
+</ul>
