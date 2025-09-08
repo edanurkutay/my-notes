@@ -30,13 +30,21 @@
 @*TagHelper*@
 
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@addTagHelper *, WebApplication1
 
 @*@Html.BeginForm("Index", "Product", FormMethod.Post);
 
 <form asp-action="Index" asp-controller="Product" method="post"> </form> *@
 
-<cache> 
+@*<cache> 
     Cache : @DateTime.Now
 </cache>
 <br />
-@DateTime.Now
+@DateTime.Now*@
+
+
+<a href="mailto:nuredakutay@gmail.com">Email</a>
+<br />
+<email a="abc" mail="nuredakutay@gmail.com" display="Edanur Mail"></email>
+
+ 
